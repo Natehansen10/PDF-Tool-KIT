@@ -19,10 +19,41 @@ with two tools: **Extract & Validate Text** and **Combine PDFs**.
 - `create_shortcut.ps1` - creates the "PDF Toolkit" double-click shortcut on your Desktop
 - `register_file_association.py` - registers PDF Toolkit as an "Open with" option for `.pdf` files
 - `pdf_toolkit.spec` - PyInstaller build recipe (see **Packaging** below)
+- `web/` - the browser demo (see **Browser demo** below)
 
 Adding a new tool (rotate, split, watermark, compress, ...) means adding one
 entry to the `self.tools` list in `main_window.py` and a handler method -
 no sidebar/layout restructuring.
+
+## Browser demo
+
+`web/` holds a small browser version of the app, so it can be tried without
+installing anything. It is a separate JavaScript build that mirrors the
+desktop app's layout and theme; it is not the Python app running in a browser.
+
+What works in the demo:
+
+- **Viewer**: open or drop a PDF, continuous scroll, zoom, Fit Width, jump to a page.
+- **Extract & Validate Text**: reads each page's text, marks pages OK or FLAGGED,
+  and gives a `.txt` and a report to download.
+- **Combine PDFs**: add, reorder, sort by number or alphabetically, merge, with
+  one bookmark per source file.
+
+What stays desktop-only: the `pdftotext` cross-check, OCR of scanned pages
+(they are flagged instead), unlocking owner-locked files, and the Windows
+shortcut and "Open with" integration.
+
+Everything runs in the browser tab. No file is uploaded.
+
+To run it, serve the folder with any static file server, for example:
+
+```bash
+cd web
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`. The demo uses pdf.js for rendering and text,
+and pdf-lib for merging; both are vendored in `web/vendor/` with their licenses.
 
 ## Setup
 
