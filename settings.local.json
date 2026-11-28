@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(taskkill //F //IM pythonw.exe)",
+      "Bash(timeout 5 ./.venv/Scripts/python.exe main.py)",
+      "Bash(tee /tmp/app_output.log)",
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(start \"\" \"./.venv/Scripts/python.exe\" main.py)",
+      "Bash(powershell.exe -NoProfile -Command 'Get-Process | Where-Object { $_.MainWindowTitle -ne '\\\\'''\\\\'' } | Select-Object Id, ProcessName, MainWindowTitle | Format-Table -AutoSize')",
+      "Bash(powershell.exe -NoProfile -Command ' *)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(./.venv/Scripts/python.exe -m py_compile main.py main_window.py viewer.py pdf_extract_validate.py extract_panel.py)",
+      "Bash(./.venv/Scripts/python.exe -m pip install --quiet pypdf)",
+      "Bash(./.venv/Scripts/python.exe -m py_compile main.py main_window.py viewer.py pdf_extract_validate.py extract_panel.py pdf_combine.py combine_panel.py)",
+      "Bash(where pdftotext *)",
+      "Bash(where tesseract *)",
+      "Bash(./.venv/Scripts/python.exe -m pip install --quiet pytesseract pillow)",
+      "Bash(./.venv/Scripts/python.exe -c ' *)",
+      "Bash(./.venv/Scripts/python.exe -m pip freeze)",
+      "Bash(winget search *)",
+      "Bash(winget install *)",
+      "Read(//c/Program Files/Tesseract-OCR/**)",
+      "Read(//c/Users/nateh/AppData/Local/Programs/Tesseract-OCR/**)",
+      "Bash(winget list *)",
+      "Bash(powershell.exe -NoProfile -Command \"Get-ChildItem -Path 'C:\\\\' -Filter 'tesseract.exe' -Recurse -ErrorAction SilentlyContinue -Force | Select-Object -First 5 FullName\")",
+      "Bash(\"C:/Program Files/Tesseract-OCR/tesseract.exe\" --version)",
+      "Bash(powershell.exe -NoProfile -Command \"[System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\)\")",
+      "Bash(powershell.exe -NoProfile -Command \"[System.Environment]::GetEnvironmentVariable\\('Path','User'\\)\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(./.venv/Scripts/python.exe -m py_compile main_window.py viewer.py app_settings.py)"
+    ]
+  }
+}
