@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
+<!-- inert until app.js has loaded, so a click can never land on a button that does nothing yet -->
+<div class="app" inert>
   <aside class="sidebar" aria-label="Tools">
     <p class="sidebar-heading">Tools</p>
     <ul class="tool-list">
@@ -44,7 +45,7 @@
       <div class="pages" id="pages"></div>
     </div>
 
-    <div class="status" id="status" role="status">Ready</div>
+    <div class="status" id="status" role="status">Loading...</div>
   </main>
 </div>
 
