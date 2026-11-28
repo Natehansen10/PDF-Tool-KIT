@@ -560,5 +560,9 @@ $("co-view").onclick = async () => {
   viewer.open(combined);
 };
 
+// Everything is wired up: let the page take clicks.
+document.querySelector(".app").inert = false;
+setStatus("Ready");
+
 // ?sample opens the sample at once, for a quick look.
 if (new URLSearchParams(location.search).has("sample")) $("load-sample").click();
