@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Toolkit, browser demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Tools">
+    <p class="sidebar-heading">Tools</p>
+    <ul class="tool-list">
+      <li><button type="button" id="tool-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h5l1.6 2h8.4v8.5h-15z"/></svg>Open PDF</button></li>
+      <li><button type="button" id="tool-extract"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.3 12.3l4.7 4.7"/></svg>Extract &amp; Validate Text</button></li>
+      <li><button type="button" id="tool-combine"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 2.5h8v12h-8z"/><path d="M4 5.5v12h8"/></svg>Combine PDFs</button></li>
+    </ul>
+    <p class="demo-note">Browser demo of the desktop app. Your files stay on this device. Nothing is uploaded.</p>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar" role="toolbar" aria-label="Viewer">
+      <button type="button" id="zoom-out">Zoom Out</button>
+      <button type="button" id="zoom-in">Zoom In</button>
+      <button type="button" id="zoom-reset">Reset Zoom</button>
+      <button type="button" id="fit-width">Fit Width</button>
+      <span class="sep"></span>
+      <span id="zoom-label" class="muted">125%</span>
+      <span class="sep"></span>
+      <label class="muted" for="page-box">Page:</label>
+      <input id="page-box" type="number" min="1" value="1" disabled>
+      <span id="page-count" class="muted">/ 0</span>
+    </div>
+
+    <div class="viewer" id="viewer" tabindex="0">
+      <div class="placeholder" id="placeholder">
+        <p>Open a PDF to get started</p>
+        <p class="placeholder-actions">
+          <button type="button" class="primary" id="load-sample">Load a sample PDF</button>
+          <button type="button" id="open-here">Open PDF</button>
+        </p>
+        <p class="muted small">Or drop a .pdf file anywhere in this window.</p>
+      </div>
+      <div class="pages" id="pages"></div>
+    </div>
+
+    <div class="status" id="status" role="status">Ready</div>
+  </main>
+</div>
+
+<input type="file" id="file-open" accept="application/pdf,.pdf" hidden>
+<input type="file" id="file-extract" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="file-combine" accept="application/pdf,.pdf" multiple hidden>
+
+<dialog id="extract-dialog" aria-labelledby="extract-title">
+  <div class="panel">
+    <header class="panel-head">
+      <h2 id="extract-title">Extract &amp; Validate Text</h2>
+      <button type="button" class="close" data-close aria-label="Close">Close</button>
+    </header>
+    <div class="row">
+      <button type="button" id="ex-add">Add Files...</button>
+      <button type="button" id="ex-sample">Add Sample</button>
+      <button type="button" id="ex-remove">Remove Selected</button>
+    </div>
+    <ul class="file-list" id="ex-files" role="listbox" aria-label="Files to extract"></ul>
+    <div class="row"><button type="button" class="primary" id="ex-start" disabled>Start Extraction</button></div>
+    <p class="heading">Progress</p>
+    <pre class="log" id="ex-log" aria-live="polite"></pre>
+    <p class="summary" id="ex-summary"></p>
+    <div class="row">
+      <button type="button" id="ex-dl-text" disabled>Download .txt</button>
+      <button type="button" id="ex-dl-report" disabled>Download Report</button>
+      <button type="button" id="ex-copy" disabled>Copy Text</button>
+    </div>
+    <p class="muted small">In the desktop app this tool also cross-checks a second engine (pdftotext), runs OCR on scanned pages and unlocks owner-locked files. Those three steps need the desktop app. Here, scanned pages are flagged instead of read.</p>
+  </div>
+</dialog>
+
+<dialog id="combine-dialog" aria-labelledby="combine-title">
+  <div class="panel">
+    <header class="panel-head">
+      <h2 id="combine-title">Combine PDFs</h2>
+      <button type="button" class="close" data-close aria-label="Close">Close</button>
+    </header>
+    <div class="row">
+      <button type="button" id="co-add">Add Files...</button>
+      <button type="button" id="co-sample">Add Samples</button>
+    </div>
+    <ul class="file-list" id="co-files" role="listbox" aria-label="Files to combine, in order"></ul>
+    <div class="row">
+      <button type="button" id="co-remove">Remove</button>
+      <button type="button" id="co-up">Move Up</button>
+      <button type="button" id="co-down">Move Down</button>
+      <button type="button" id="co-sort-num">Sort by Number</button>
+      <button type="button" id="co-sort-alpha">Sort Alphabetically</button>
+    </div>
+    <div class="row">
+      <label for="co-name">Output filename:</label>
+      <input type="text" id="co-name" value="Combined.pdf">
+    </div>
+    <div class="row"><button type="button" class="primary" id="co-start" disabled>Combine PDFs</button></div>
+    <p class="heading">Progress</p>
+    <pre class="log" id="co-log" aria-live="polite"></pre>
+    <p class="summary" id="co-summary"></p>
+    <div class="row">
+      <button type="button" id="co-download" disabled>Download PDF</button>
+      <button type="button" id="co-view" disabled>Open in Viewer</button>
+    </div>
+    <p class="muted small">The merged PDF gets one bookmark per source file. Locked files are skipped here; the desktop app unlocks them.</p>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
