@@ -1,0 +1,6 @@
+PySide6
+PyMuPDF
+pikepdf
+pypdf
+pytesseract
+pillow
